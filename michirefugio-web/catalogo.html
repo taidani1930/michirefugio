@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MichiRefugio - Catálogo de Gatitos</title>
+    <link rel="stylesheet" href="css/styles.css?v=5">
+</head>
+<body>
+    <header id="navbar" class="navbar"></header>
+
+    <main class="contenedor">
+        <div id="alerta" class="alerta oculto"></div>
+
+        <section class="barra-superior">
+            <div>
+                <h1>Catálogo de Gatitos</h1>
+                <p>Filtra por estado o temperamento y elige a tu nuevo mejor amigo.</p>
+            </div>
+
+            <div class="filtros">
+                <select id="filtro-estado">
+                    <option value="">Todos los estados</option>
+                    <option value="disponible" selected>Disponibles</option>
+                    <option value="en_proceso">En proceso</option>
+                    <option value="adoptado">Adoptados</option>
+                </select>
+
+                <select id="filtro-temperamento">
+                    <option value="">Todos los temperamentos</option>
+                    <option value="tranquilo">Tranquilo</option>
+                    <option value="jugueton">Juguetón</option>
+                    <option value="timido">Tímido</option>
+                    <option value="carinoso">Cariñoso</option>
+                    <option value="independiente">Independiente</option>
+                </select>
+            </div>
+        </section>
+
+        <section id="grid-catalogo" class="grid-gatos">
+            <p>Cargando gatitos...</p>
+        </section>
+    </main>
+
+    <script src="js/api.js?v=4"></script>
+    <script src="js/catalogo.js?v=4"></script>
+</body>
+</html>

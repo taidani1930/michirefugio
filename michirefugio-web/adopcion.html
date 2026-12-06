@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MichiRefugio - Mi Proceso de Adopción</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <nav id="navbar" class="navbar"></nav>
+
+    <main class="contenedor" style="max-width: 820px;">
+        <div id="alerta" class="alerta oculto"></div>
+
+        <div class="barra-superior">
+            <div>
+                <h1>Mi Proceso de Adopción</h1>
+                <p>Avanza paso a paso para darle un hogar a un gatito de MichiRefugio.</p>
+            </div>
+            <a href="catalogo.html" class="btn btn-secundario">← Volver al Catálogo</a>
+        </div>
+
+        <!-- PESTAÑAS DEL PROCESO -->
+        <div class="tabs-panel">
+            <button type="button" class="tab-btn activo" data-paso="1" id="tab-paso-1">
+                1. Mis Datos <span id="badge-paso1" class="badge badge-pendiente">Pendiente</span>
+            </button>
+            <button type="button" class="tab-btn" data-paso="2" id="tab-paso-2">
+                2. Evaluación de Hogar <span id="badge-paso2" class="badge badge-pendiente">Sin enviar</span>
+            </button>
+            <button type="button" class="tab-btn" data-paso="3" id="tab-paso-3">
+                3. Solicitar Adopción <span id="badge-paso3" class="badge badge-pendiente">Bloqueado</span>
+            </button>
+            <button type="button" class="tab-btn" data-paso="historial" id="tab-historial">
+                📋 Mis Solicitudes
+            </button>
+        </div>
+
+        <!-- ==================== PESTAÑA 1: PERFIL ADOPTANTE ==================== -->
+        <section id="vista-paso-1" class="vista-paso tarjeta">
+            <h2 style="margin-bottom: 0.4rem;">Paso 1: Mis Datos de Adoptante</h2>
+            <p style="color: var(--gris); margin-bottom: 1.25rem;">Necesitamos tus datos de contacto y dirección para registrar tu ficha en el refugio.</p>
+
+            <form id="form-perfil-adoptante" novalidate>
+                <div class="campo">
+                    <label>Nombre completo</label>
+                    <input type="text" name="nombre" required minlength="3" maxlength="120">
+                    <span class="error-campo"></span>
+                </div>
+                <div class="campo">
+                    <label>Correo (vinculado a tu cuenta)</label>
+                    <input type="email" name="correo" readonly style="background: #ecf0f1;">
+                    <span class="error-campo"></span>
+                </div>
+                <div class="campo">
+                    <label>Teléfono de contacto (10 dígitos)</label>
+                    <input type="text" name="telefono" required placeholder="Ej. 9711234567">
+                    <span class="error-campo"></span>
+                </div>
+                <div class="campo">
+                    <label>Dirección completa</label>
+                    <input type="text" name="direccion" required minlength="10" maxlength="255" placeholder="Calle, número, colonia y ciudad">
+                    <span class="error-campo"></span>
+                </div>
+                <button type="submit" id="btn-guardar-adoptante" class="btn btn-primario btn-block">Guardar Datos y Continuar al Paso 2 →</button>
+            </form>
+        </section>
+
+        <!-- ==================== PESTAÑA 2: EVALUACIÓN DE HOGAR ==================== -->
+        <section id="vista-paso-2" class="vista-paso tarjeta oculto">
+            <h2 style="margin-bottom: 0.4rem;">Paso 2: Evaluación de Hogar</h2>
+            <p id="msg-eval-estado" style="color: var(--gris); margin-bottom: 1.25rem;">
+                Primero completa tus datos en el Paso 1 para habilitar tu evaluación de hogar.
+            </p>
+
+            <form id="form-mi-evaluacion" class="oculto" novalidate>
+                <div class="campo">
+                    <label>Tipo de vivienda</label>
+                    <select name="tipo_vivienda" required>
+                        <option value="casa">Casa</option>
+                        <option value="departamento">Departamento</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                    <span class="error-campo"></span>
+                </div>
+                <div class="campo">
+                    <label>Horas al día que el gato estará solo (0 - 24)</label>
+                    <input type="number" name="horas_solo_al_dia" min="0" max="24" value="4" required>
+                    <span class="error-campo"></span>
+                </div>
+                <div class="checkbox-grupo">
+                    <label><input type="checkbox" name="tiene_mallas_proteccion"> Cuento con mallas o protecciones en ventanas/balcones</label>
+                    <label><input type="checkbox" name="tiene_otras_mascotas"> Tengo otras mascotas en casa</label>
+                </div>
+                <div class="campo">
+                    <label>Comentarios sobre tu hogar</label>
+                    <textarea name="observaciones" rows="3" maxlength="1000" placeholder="Cuéntanos dónde dormirá el gatito y quién lo cuidará..."></textarea>
+                    <span class="error-campo"></span>
+                </div>
+                <button type="submit" class="btn btn-primario btn-block">Enviar Evaluación para Revisión</button>
+            </form>
+        </section>
+
+        <!-- ==================== PESTAÑA 3: SOLICITAR ADOPCIÓN ==================== -->
+        <section id="vista-paso-3" class="vista-paso tarjeta oculto">
+            <h2 style="margin-bottom: 0.4rem;">Paso 3: Solicitar Adopción</h2>
+
+            <div id="aviso-requisito-adopcion" class="alerta error" style="margin-top: 1rem;">
+                Para enviar una solicitud de adopción, debes completar el <strong>Paso 1</strong> y contar con la aprobación del administrador en el <strong>Paso 2</strong>.
+            </div>
+
+            <form id="form-solicitar-adopcion" class="oculto" novalidate>
+                <p style="color: var(--gris); margin-bottom: 1.25rem;">¡Tu hogar está aprobado! Elige al gatito disponible que deseas adoptar.</p>
+                <div class="campo">
+                    <label>Selecciona el gatito disponible</label>
+                    <select name="gato_id" id="select-gato-usuario" required></select>
+                    <span class="error-campo"></span>
+                </div>
+                <div class="campo">
+                    <label>Fecha de solicitud</label>
+                    <input type="date" name="fecha_solicitud" id="input-fecha-solicitud" required>
+                    <span class="error-campo"></span>
+                </div>
+                <div class="campo">
+                    <label>Mensaje para el refugio (opcional)</label>
+                    <textarea name="notas" rows="3" maxlength="500" placeholder="¿Por qué deseas adoptar a este michi?"></textarea>
+                    <span class="error-campo"></span>
+                </div>
+                <button type="submit" id="btn-enviar-adopcion" class="btn btn-exito btn-block">Enviar Solicitud de Adopción</button>
+            </form>
+        </section>
+
+        <!-- ==================== PESTAÑA 4: HISTORIAL DE SOLICITUDES ==================== -->
+        <section id="vista-paso-historial" class="vista-paso tarjeta oculto">
+            <h2 style="margin-bottom: 1rem;">Mis Solicitudes de Adopción</h2>
+            <div id="mis-adopciones-lista" class="grid-tarjetas"></div>
+        </section>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/adopcion.js"></script>
+</body>
+</html>

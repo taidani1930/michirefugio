@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MichiRefugio - Inicio</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <nav id="navbar" class="navbar"></nav>
+
+    <section class="hero">
+        <div class="contenedor">
+            <h1>🐱 Bienvenido a MichiRefugio</h1>
+            <p>Conectamos gatitos rescatados con hogares responsables mediante un proceso transparente, seguro y evaluado.</p>
+            <div id="hero-botones" class="hero-botones">
+                <a href="catalogo.html" class="btn btn-primario">Ver Catálogo de Michis</a>
+                <a href="login.html" class="btn btn-secundario">Iniciar Sesión / Registrarme</a>
+            </div>
+        </div>
+    </section>
+
+    <main class="contenedor">
+        <div id="alerta" class="alerta oculto"></div>
+
+        <div class="barra-superior">
+            <h2>Gatitos Esperando un Hogar</h2>
+            <a href="catalogo.html" class="btn btn-secundario btn-sm">Ver todos los michis →</a>
+        </div>
+
+        <div id="destacados-gatos" class="grid-tarjetas">
+            <p>Cargando gatitos...</p>
+        </div>
+
+        <section class="tarjeta" style="margin-top: 2.5rem;">
+            <h2 style="margin-bottom: 1rem;">¿Cómo funciona la adopción?</h2>
+            <div class="grid-tarjetas">
+                <div>
+                    <h3>1. Crea tu cuenta</h3>
+                    <p>Regístrate como adoptante para iniciar tu perfil dentro de la plataforma.</p>
+                </div>
+                <div>
+                    <h3>2. Evaluación de hogar</h3>
+                    <p>Completa tu ficha y formulario de vivienda para que nuestro equipo valide la seguridad del michi.</p>
+                </div>
+                <div>
+                    <h3>3. Solicita y adopta</h3>
+                    <p>Una vez aprobado tu hogar, elige a tu compañero felino y agenda su entrega oficial.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/index.js"></script>
+</body>
+</html>
